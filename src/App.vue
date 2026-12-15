@@ -127,7 +127,7 @@
         params: {
           location: `${lat},${lng}`,
           timestamp,
-          key: 'AIzaSyD552SEy5_TNtKslTtrb60EvJc0ZlksB-s', //google maps api key
+          key: process.env.VUE_APP_GOOGLE_MAPS_API_KEY,
         },
       });
 
