@@ -1,50 +1,55 @@
-# Map-Vue-Application
+# MapVueApplication
 
-This project is a web-based application developed using Vue.js (Vue2), integrated with Google Maps API. The application provides users with a rich, interactive interface to search for locations, view them on a map, and retrieve relevant time zone information.
+A Vue 2 web app for searching places on a Google Map and seeing the time zone and local time at each one.
 
+![Demonstration](Demonstration.png)
 
-![plot](https://github.com/G0DSP33D/MapVueApplication/blob/main/Demonstration.png)
+## What it does
 
+- Shows an interactive Google Map.
+- Searches for a place with the Google Maps Geocoder (press Enter or click Search), drops a pin and centres the map on it.
+- Marks your current location using the browser's Geolocation API.
+- Looks up the time zone for each pin with the Google Time Zone API (via Axios) and lists the place, coordinates, time zone and local time in a data table.
+- Lets you select rows and delete them, which also removes their pins from the map.
+- Alerts the user when a location, geocode or time zone request fails.
 
-**Key Features**
+## Tech stack
 
-Interactive Map: The application includes an interactive map powered by Google Maps. Users can visualize locations on the map, with each location marked by a pin. The API is called by using Axios.
+- Vue 2 and Vuetify 2
+- Vue CLI 5 (webpack)
+- Axios
+- Google Maps JavaScript API (with Places), Geocoding and Time Zone APIs
 
-Location Search: Users can search for specific locations using the search bar. On pressing 'Enter' or clicking the 'Search' button, the application utilizes Google Maps' Geocoding API to find the location and centers the map on this point.
+## Running it
 
-Current Location: Users can also retrieve and display their current location on the map by clicking the 'Get Current Location' button. This feature utilizes the browser's Geolocation API.
+You need Node.js and a Google Maps API key with the Maps JavaScript, Geocoding and Time Zone APIs enabled.
 
-Time Zone and Local Time Information: For every location marked on the map, the application fetches and displays time zone data and local time information using the Google Maps API. This data is displayed in a tabular format below the map.
-
-Location Management: The displayed locations are listed in a data table with the ability to select and delete them. Users can multi-select locations and remove them using the 'Delete' button, which also removes the corresponding pins from the map.
-
-Responsive Design: The application is designed to be responsive, ensuring a seamless user experience across various device sizes.
-
-Error Handling: Adequate error handling is implemented to alert the user in case of issues like failure to fetch the current location, failure in location search, or issues in fetching time zone data.
-
-Vue.js and Vuetify: The project is built using Vue.js, utilizing the Vuetify library to provide pre-designed Vue components for faster UI development.
-
-## Project setup
-
-Go to this folder and perform the following commands
 ```
 npm install
-```
-
-### Compiles and hot-reloads for development
-```
+cp .env.example .env
+# edit .env and set VUE_APP_GOOGLE_MAPS_API_KEY
 npm run serve
 ```
-Information regarding where the website is hosted will be displayed in the terminal.
-### Compiles and minifies for production
-```
-npm run build
-```
 
-### Lints and fixes files
+The terminal prints the local address. Other scripts:
+
 ```
+npm run build   # production build into dist/
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+### Configuration
+
+| Variable | Purpose |
+|---|---|
+| `VUE_APP_GOOGLE_MAPS_API_KEY` | Google Maps API key, injected at build time into the Maps script tag and the Time Zone request |
+
+`.env` is gitignored. Because the key is embedded in the built site, restrict it by HTTP referrer and by API in Google Cloud Console.
+
+## Project structure
+
+```
+public/index.html   loads the Google Maps script
+src/App.vue         map, search, table and time zone logic
+src/plugins/        Vuetify setup
+```
